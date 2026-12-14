@@ -1,0 +1,194 @@
+[
+  {
+    "task_idx": 8,
+    "round_idx": 4,
+    "task": "put both moka pots on the stove",
+    "score": 58.95,
+    "smoothness": {
+      "grip_flips": 6,
+      "ee_jerk": 0.0589,
+      "xyz_reversals": 0.0024
+    },
+    "outcomes": {
+      "base": {
+        "success": false,
+        "solved_step": -1
+      },
+      "ppo": {
+        "success": false,
+        "solved_step": -1
+      },
+      "ours": {
+        "success": true,
+        "solved_step": 415
+      }
+    },
+    "files": {
+      "base": "libero_long_t08_r4_base.mp4",
+      "ppo": "libero_long_t08_r4_ppo.mp4",
+      "ours": "libero_long_t08_r4_ours.mp4"
+    },
+    "sync_frames": 241,
+    "fps": 24
+  },
+  {
+    "task_idx": 9,
+    "round_idx": 4,
+    "task": "put the yellow and white mug in the microwave and close it",
+    "score": 38.44,
+    "smoothness": {
+      "grip_flips": 2,
+      "ee_jerk": 0.0694,
+      "xyz_reversals": 0.0037
+    },
+    "outcomes": {
+      "base": {
+        "success": false,
+        "solved_step": -1
+      },
+      "ppo": {
+        "success": true,
+        "solved_step": 424
+      },
+      "ours": {
+        "success": true,
+        "solved_step": 274
+      }
+    },
+    "files": {
+      "base": "libero_long_t09_r4_base.mp4",
+      "ppo": "libero_long_t09_r4_ppo.mp4",
+      "ours": "libero_long_t09_r4_ours.mp4"
+    },
+    "sync_frames": 235,
+    "fps": 24
+  },
+  {
+    "task_idx": 4,
+    "round_idx": 1,
+    "task": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+    "score": 32.23,
+    "smoothness": {
+      "grip_flips": 3,
+      "ee_jerk": 0.0697,
+      "xyz_reversals": 0.0
+    },
+    "outcomes": {
+      "base": {
+        "success": false,
+        "solved_step": -1
+      },
+      "ppo": {
+        "success": true,
+        "solved_step": 216
+      },
+      "ours": {
+        "success": true,
+        "solved_step": 181
+      }
+    },
+    "files": {
+      "base": "libero_long_t04_r1_base.mp4",
+      "ppo": "libero_long_t04_r1_ppo.mp4",
+      "ours": "libero_long_t04_r1_ours.mp4"
+    },
+    "sync_frames": 145,
+    "fps": 24
+  },
+  {
+    "task_idx": 5,
+    "round_idx": 4,
+    "task": "pick up the book and place it in the back compartment of the caddy",
+    "score": 32.21,
+    "smoothness": {
+      "grip_flips": 1,
+      "ee_jerk": 0.0513,
+      "xyz_reversals": 0.0
+    },
+    "outcomes": {
+      "base": {
+        "success": false,
+        "solved_step": -1
+      },
+      "ppo": {
+        "success": true,
+        "solved_step": 149
+      },
+      "ours": {
+        "success": true,
+        "solved_step": 140
+      }
+    },
+    "files": {
+      "base": "libero_long_t05_r4_base.mp4",
+      "ppo": "libero_long_t05_r4_ppo.mp4",
+      "ours": "libero_long_t05_r4_ours.mp4"
+    },
+    "sync_frames": 145,
+    "fps": 24
+  },
+  {
+    "task_idx": 2,
+    "round_idx": 1,
+    "task": "turn on the stove and put the moka pot on it",
+    "score": 30.78,
+    "smoothness": {
+      "grip_flips": 5,
+      "ee_jerk": 0.0612,
+      "xyz_reversals": 0.0
+    },
+    "outcomes": {
+      "base": {
+        "success": false,
+        "solved_step": -1
+      },
+      "ppo": {
+        "success": true,
+        "solved_step": 266
+      },
+      "ours": {
+        "success": true,
+        "solved_step": 234
+      }
+    },
+    "files": {
+      "base": "libero_long_t02_r1_base.mp4",
+      "ppo": "libero_long_t02_r1_ppo.mp4",
+      "ours": "libero_long_t02_r1_ours.mp4"
+    },
+    "sync_frames": 156,
+    "fps": 24
+  },
+  {
+    "task_idx": 0,
+    "round_idx": 4,
+    "task": "put both the alphabet soup and the tomato sauce in the basket",
+    "score": 24.25,
+    "smoothness": {
+      "grip_flips": 6,
+      "ee_jerk": 0.0738,
+      "xyz_reversals": 0.013
+    },
+    "outcomes": {
+      "base": {
+        "success": false,
+        "solved_step": -1
+      },
+      "ppo": {
+        "success": true,
+        "solved_step": 232
+      },
+      "ours": {
+        "success": true,
+        "solved_step": 231
+      }
+    },
+    "files": {
+      "base": "libero_long_t00_r4_base.mp4",
+      "ppo": "libero_long_t00_r4_ppo.mp4",
+      "ours": "libero_long_t00_r4_ours.mp4"
+    },
+    "sync_frames": 151,
+    "fps": 24
+  }
+]

@@ -1,0 +1,102 @@
+[
+  {
+    "task_idx": 4,
+    "round_idx": 0,
+    "task": "put the bowl on top of the cabinet",
+    "score": 60.9,
+    "outcomes": {
+      "base": {
+        "success": false,
+        "solved_step": -1
+      },
+      "ppo": {
+        "success": false,
+        "solved_step": -1
+      },
+      "ours": {
+        "success": true,
+        "solved_step": 205
+      }
+    },
+    "files": {
+      "base": "libero_goal_t04_r0_base.mp4",
+      "ppo": "libero_goal_t04_r0_ppo.mp4",
+      "ours": "libero_goal_t04_r0_ours.mp4"
+    }
+  },
+  {
+    "task_idx": 5,
+    "round_idx": 0,
+    "task": "push the plate to the front of the stove",
+    "score": 37.5,
+    "outcomes": {
+      "base": {
+        "success": true,
+        "solved_step": 100
+      },
+      "ppo": {
+        "success": false,
+        "solved_step": -1
+      },
+      "ours": {
+        "success": true,
+        "solved_step": 125
+      }
+    },
+    "files": {
+      "base": "libero_goal_t05_r0_base.mp4",
+      "ppo": "libero_goal_t05_r0_ppo.mp4",
+      "ours": "libero_goal_t05_r0_ours.mp4"
+    }
+  },
+  {
+    "task_idx": 0,
+    "round_idx": 2,
+    "task": "open the middle drawer of the cabinet",
+    "score": 22.8,
+    "outcomes": {
+      "base": {
+        "success": false,
+        "solved_step": -1
+      },
+      "ppo": {
+        "success": true,
+        "solved_step": 100
+      },
+      "ours": {
+        "success": true,
+        "solved_step": 110
+      }
+    },
+    "files": {
+      "base": "libero_goal_t00_r2_base.mp4",
+      "ppo": "libero_goal_t00_r2_ppo.mp4",
+      "ours": "libero_goal_t00_r2_ours.mp4"
+    }
+  },
+  {
+    "task_idx": 3,
+    "round_idx": 2,
+    "task": "open the top drawer and put the bowl inside",
+    "score": 20.9,
+    "outcomes": {
+      "base": {
+        "success": false,
+        "solved_step": -1
+      },
+      "ppo": {
+        "success": true,
+        "solved_step": 155
+      },
+      "ours": {
+        "success": true,
+        "solved_step": 205
+      }
+    },
+    "files": {
+      "base": "libero_goal_t03_r2_base.mp4",
+      "ppo": "libero_goal_t03_r2_ppo.mp4",
+      "ours": "libero_goal_t03_r2_ours.mp4"
+    }
+  }
+]

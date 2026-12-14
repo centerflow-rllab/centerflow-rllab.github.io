@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CenterFlow: Conditional Centering for Elucidating and Scaling Flow Alignment Across Images, Videos, and Robotics</title>
+  <meta name="description" content="CenterFlow unifies likelihood-free deterministic ODE flow alignment through state-conditional reward–velocity covariance centering, scaling across text-to-image, 33B audio-video generation, and 3.36B VLA robotic manipulation.">
+
+  <!-- Typography: Newsreader (Editorial Optical Serif), Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- KaTeX for clean mathematical rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <link rel="stylesheet" href="styles.css?v=20261214j">
+</head>
+<body>
+
+  <!-- Sticky Navigation -->
+  <nav class="site-nav" aria-label="Primary Navigation">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">
+        <span class="nav-brand-name">CenterFlow</span>
+        <span class="nav-brand-tag">ByteDance Seed</span>
+      </a>
+      <div class="nav-links">
+        <a href="#cinema-wall">Audio-Video</a>
+        <a href="#robotics">Robotics</a>
+        <a href="#dmd-wall">Text-to-Image</a>
+        <a href="#elucidation">Diagnosis</a>
+        <a href="#theory">Method</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#citation">BibTeX</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Editorial Paper Header -->
+  <header class="hero" id="top">
+    <div class="container hero-inner">
+      <div class="hero-logo-stage">
+        <video
+          class="hero-logo-video"
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="auto"
+          poster="assets/centerflow_logo_hero_poster.png"
+          aria-label="CenterFlow ODE flow alignment animation"
+        >
+          <source src="assets/centerflow_logo_hero.mp4?v=20261214e" type="video/mp4">
+        </video>
+      </div>
+      <h1 class="paper-title">
+        CenterFlow: Conditional Centering for Elucidating and Scaling Flow Alignment
+      </h1>
+
+      <div class="modality-gallery" aria-label="Across Images, Videos, and Robotics">
+        <div class="modality-across-row">
+          <span class="modality-across-rule"></span>
+          <span class="title-across">Across</span>
+          <span class="modality-across-rule"></span>
+        </div>
+        <div class="modality-triptych">
+          <a href="#dmd-wall" class="modality-art-card mod-img" title="Jump to Few-Step Text-to-Image Gallery">
+            <div class="modality-art-canvas">
+              <img src="assets/art/modality_art_images.jpg?v=20261214" alt="Watercolor illustration for Image Generation">
+            </div>
+            <div class="modality-art-meta">
+              <span class="modality-art-title">Images</span>
+              <span class="modality-art-sub">Few-Step T2I &amp; Typography</span>
+            </div>
+          </a>
+          <a href="#cinema-wall" class="modality-art-card mod-vid" title="Jump to 33B Joint Audio-Video Showcase">
+            <div class="modality-art-canvas">
+              <img src="assets/art/modality_art_videos.jpg?v=20261214" alt="Watercolor illustration for Audio-Video Generation">
+            </div>
+            <div class="modality-art-meta">
+              <span class="modality-art-title">Videos</span>
+              <span class="modality-art-sub">33B Joint Audio-Video</span>
+            </div>
+          </a>
+          <a href="#robotics" class="modality-art-card mod-rob" title="Jump to Robotics &amp; 3.36B VLA Arena">
+            <div class="modality-art-canvas">
+              <img src="assets/art/modality_art_robotics.jpg?v=20261214" alt="Watercolor illustration for Robotic Manipulation">
+            </div>
+            <div class="modality-art-meta">
+              <span class="modality-art-title">Robotics</span>
+              <span class="modality-art-sub">3.36B VLA &amp; Pure-ODE Control</span>
+            </div>
+          </a>
+        </div>
+      </div>
+      <p class="paper-subtitle">
+        A unified likelihood-free deterministic ODE alignment framework based on state-conditional reward&ndash;velocity covariance&mdash;scaling cleanly across few-step text-to-image, 33B joint audio-video generation, and 3.36B \(\pi_{0.5}\) robotic manipulation.
+      </p>
+
+      <div class="authors-row">
+        <span><a href="https://g-u-n.github.io/" target="_blank" rel="noopener">Fu-Yun Wang</a><sup class="author-sup">1,2,&dagger;</sup></span>
+        <span><a href="https://wujie1010.github.io/" target="_blank" rel="noopener">Jie Wu</a><sup class="author-sup">1,&ddagger;</sup></span>
+        <span><a href="https://peter-lin.com/" target="_blank" rel="noopener">Shanchuan Lin</a><sup class="author-sup">1</sup></span>
+        <span><a href="https://ceyuan.me/" target="_blank" rel="noopener">Ceyuan Yang</a><sup class="author-sup">1</sup></span>
+        <span><a href="https://ch3cook-fdu.github.io/" target="_blank" rel="noopener">Sijin Chen</a><sup class="author-sup">1</sup></span>
+        <span><a href="https://hehao13.github.io/" target="_blank" rel="noopener">Hao He</a><sup class="author-sup">1</sup></span>
+        <span><a href="https://yuqingwang1029.github.io/" target="_blank" rel="noopener">Yuqing Wang</a><sup class="author-sup">1</sup></span>
+        <span><a href="https://drinkingcoder.github.io/" target="_blank" rel="noopener">Zhaoyang Huang</a><sup class="author-sup">1</sup></span>
+        <span><a href="https://enjoyyi.github.io/" target="_blank" rel="noopener">Yi Jiang</a><sup class="author-sup">1</sup></span>
+        <span><a href="https://haoqifan.github.io/" target="_blank" rel="noopener">Haoqi Fan</a><sup class="author-sup">1</sup></span>
+        <span><a href="https://www.ee.cuhk.edu.hk/~hsli/" target="_blank" rel="noopener">Hongsheng Li</a><sup class="author-sup">2</sup></span>
+      </div>
+      <div class="affiliation-row">
+        <span class="affiliation-org"><sup class="author-sup">1</sup>ByteDance Seed</span> &ensp;&middot;&ensp;
+        <span class="affiliation-org"><sup class="author-sup">2</sup>CUHK MMLab</span> &ensp;&middot;&ensp;
+        <span><sup>&dagger;</sup>Project lead &ensp; <sup>&ddagger;</sup>Corresponding author</span>
+      </div>
+
+      <div class="cta-row">
+        <span class="btn btn-primary" aria-disabled="true" style="opacity: 0.72; cursor: default;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Paper (Coming Soon)
+        </span>
+        <a class="btn btn-accent" href="#cinema-wall">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          33B Audio-Video Showcase
+        </a>
+        <a class="btn btn-secondary" href="#robotics">
+          Robotics &amp; 3.36B VLA Arena
+        </a>
+        <a class="btn btn-secondary" href="#dmd-wall">
+          Few-Step T2I Gallery
+        </a>
+      </div>
+
+      <!-- Headline Quantitative Strip -->
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-val">0.904 <span>4-Step</span></div>
+          <div class="metric-label">CFG-Free Text-to-Image</div>
+          <div class="metric-sub">Matches 40-step teacher in 4 steps (0.925 OCR); 0.982 guided GenEval</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val">11.82 <span>HPSv3</span></div>
+          <div class="metric-label">33B Joint Audio-Video</div>
+          <div class="metric-sub">+24.7% visual quality, +19.6% VideoAlign &amp; +35.9% lip-sync on 10s; beats LTX-2.3</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val">78.2% <span>MT50</span></div>
+          <div class="metric-label">3.36B \(\pi_{0.5}\) VLA Robotics</div>
+          <div class="metric-sub">+28.0 pp on Very Hard tasks; 91.4% IND / 67.0% OOD on ManiSkill3</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val">99.5% <span>\(\sigma{=}0\)</span></div>
+          <div class="metric-label">Zero-Noise Pure ODE</div>
+          <div class="metric-sub">Solves bimanual ODE control (vs. 0.5% collapse); 20/20 exact 2D posteriors</div>
+        </div>
+      </div>
+
+      <!-- 3-Modality Panoramic Teaser -->
+      <div class="hero-teaser-frame">
+        <img src="assets/figures/teaser_centerflow.png?v=20261214m" alt="CenterFlow conditional centering across Images, 33B Audio-Video, and Robotics">
+        <div class="hero-teaser-caption">
+          <strong>One Conditional Centering Principle Across Three Modalities.</strong> By decoupling the forward velocity center \(v_\phi\) and state value \(V_\psi\) from the rollout generator \(v_{\mathrm{old}}\) with leave-one-out calibration, CenterFlow aligns deterministic ODE flows cleanly across <strong>Images</strong>, <strong>33B Joint Audio-Video</strong>, and <strong>Robotic Manipulation</strong>.
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       SECTION 01: 33B Joint Audio-Video Screening Stage
+       ======================================================================= -->
+  <section class="cinema-section" id="cinema-wall">
+    <div class="container">
+      <!-- 01A: Cinema Wall -->
+      <div class="cinema-top">
+        <div>
+          <span class="section-index">01 / 33B Joint Audio-Video Showcase</span>
+          <h2 class="section-title">CenterFlow-H3 Cinema Wall: 10s &amp; 5s Joint Audio-Video</h2>
+          <p class="section-lead">
+            Held-out scenes generated jointly with synchronized stereo speech, foley, music, and lip movement by our 33B aligned backbone. Click <strong>Listen</strong> on any card to audition stereo audio, or jump straight into the 4-way baseline comparison.
+          </p>
+        </div>
+      </div>
+
+      <div class="cinema-filter-bar" role="tablist" aria-label="Filter Cinema Wall">
+        <button type="button" class="cinema-filter-btn active" data-wall-filter="all">All Scenes</button>
+        <button type="button" class="cinema-filter-btn" data-wall-filter="10s">10s Long-Horizon</button>
+        <button type="button" class="cinema-filter-btn" data-wall-filter="5s">5s Cinema &amp; SFX</button>
+        <button type="button" class="cinema-filter-btn" data-wall-filter="speech">Speech &amp; Lip-Sync</button>
+        <button type="button" class="cinema-filter-btn" data-wall-filter="action">Action &amp; Sci-Fi</button>
+        <span class="cinema-audio-hint">Click &ldquo;Listen&rdquo; on any clip for stereo audio</span>
+      </div>
+
+      <div class="cinema-wall-grid" id="cinema-wall-grid"></div>
+
+      <!-- 01B: 4-Way Head-to-Head Arena -->
+      <div class="cinema-subsection" id="av-arena">
+        <div class="cinema-subhead">
+          <div>
+            <span class="section-index">01B / 4-Way Synchronized Comparison</span>
+            <h3>CenterFlow-H3 vs. LTX-2.3 OmniNFT, Unshared Sparse &amp; 33B Base</h3>
+            <p>
+              Frame-locked comparison against pretrained MiniMax-H3 Base, Unshared 3D Sparse Routing (routing drift collapse), and open-source joint audio-video RL <strong>LTX-2.3 + OmniNFT</strong>. Switch between 10s and 5s scenes and solo each stereo track live.
+            </p>
+          </div>
+          <div class="duration-switch" role="group" aria-label="Video Duration">
+            <button type="button" class="dur-btn active" data-dur="10s">10s Scenes</button>
+            <button type="button" class="dur-btn" data-dur="5s">5s Scenes</button>
+          </div>
+        </div>
+
+        <div class="scene-tabs" id="arena-scene-tabs" role="tablist"></div>
+
+        <div class="transport-bar">
+          <div class="transport-left">
+            <button type="button" class="ctrl-btn ctrl-btn-primary" id="btn-sync-toggle">Pause All 4</button>
+            <button type="button" class="ctrl-btn" id="btn-sync-restart">Restart</button>
+            <div class="scrubber-wrap">
+              <input type="range" id="av-scrubber" min="0" max="100" step="0.5" value="0" aria-label="Timeline scrubber">
+              <span class="time-readout" id="av-time-readout">0.0s / 10.1s</span>
+            </div>
+          </div>
+          <div class="audio-focus-group" role="group" aria-label="Audio Audition">
+            <span class="audio-label">Solo Stereo Track:</span>
+            <button type="button" class="audio-btn active" data-audio="none">Muted</button>
+            <button type="button" class="audio-btn" data-audio="base">H3 Base</button>
+            <button type="button" class="audio-btn" data-audio="ltx23">LTX-2.3 OmniNFT</button>
+            <button type="button" class="audio-btn" data-audio="ours">CenterFlow-H3 (Ours)</button>
+          </div>
+        </div>
+
+        <!-- 2x2 Widescreen 4-Way Video Matrix -->
+        <div class="video-stage-grid-4way">
+          <div class="video-panel">
+            <div class="video-panel-head">
+              <span class="video-model-name">MiniMax-H3 Base (33B)</span>
+              <span class="video-badge badge-neutral">Pretrained Base</span>
+            </div>
+            <div class="video-frame-wrap">
+              <video id="vid-base" autoplay loop muted playsinline preload="metadata"></video>
+              <span class="audio-live-pill" id="pill-audio-base">Audio Active</span>
+            </div>
+            <div class="video-panel-foot">
+              <span id="meta-av-base"></span>
+            </div>
+          </div>
+
+          <div class="video-panel video-panel-collapse">
+            <div class="video-panel-head">
+              <span class="video-model-name">Unshared 3D Sparse Routing (33B)</span>
+              <span class="video-badge badge-danger">Routing Drift Collapse</span>
+            </div>
+            <div class="video-frame-wrap">
+              <video id="vid-unshared" autoplay loop muted playsinline preload="metadata"></video>
+            </div>
+            <div class="video-panel-foot">
+              <span id="meta-av-unshared"></span>
+            </div>
+          </div>
+
+          <div class="video-panel video-panel-opponent">
+            <div class="video-panel-head">
+              <span class="video-model-name">LTX-2.3 + OmniNFT (22B)</span>
+              <span class="video-badge badge-opponent">Open-Source Joint AV RL</span>
+            </div>
+            <div class="video-frame-wrap">
+              <video id="vid-ltx23" autoplay loop muted playsinline preload="metadata"></video>
+              <span class="audio-live-pill" id="pill-audio-ltx23">Audio Active</span>
+            </div>
+            <div class="video-panel-foot">
+              <span id="meta-av-ltx23"></span>
+            </div>
+          </div>
+
+          <div class="video-panel video-panel-ours">
+            <div class="video-panel-head">
+              <span class="video-model-name">CenterFlow-H3 (33B, Ours)</span>
+              <span class="video-badge badge-ours">Shared-Route CenterFlow</span>
+            </div>
+            <div class="video-frame-wrap">
+              <video id="vid-ours" autoplay loop muted playsinline preload="metadata"></video>
+              <span class="audio-live-pill" id="pill-audio-ours">Audio Active</span>
+            </div>
+            <div class="video-panel-foot">
+              <strong id="meta-av-ours"></strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="prompt-drawer">
+          <span class="prompt-drawer-label" id="av-prompt-id"></span>
+          <span id="av-prompt-text"></span>
+        </div>
+      </div>
+
+      <!-- 01C: Open-Source Video & Joint AV RL Benchmark Wall -->
+      <div class="cinema-subsection" id="oss-video-matrix">
+        <div class="cinema-subhead">
+          <div>
+            <span class="section-index">01C / Open-Source RL Comparison Wall</span>
+            <h3>CenterFlow-H3 vs. HunyuanVideo-DiffusionART &amp; LTX-2 / 2.3 OmniNFT</h3>
+            <p>
+              Side-by-side comparison across additional 5s and 10s held-out scenes against open-source video RL and joint audio-video RL baselines. Click <strong>Audio</strong> on any stereo track to compare speech, foley, and lip-sync live.
+            </p>
+          </div>
+        </div>
+
+        <div class="aux-matrix-head">
+          <div class="aux-col-label"><span>1. DiffusionART-HV / LTX-2 Base</span><span>13B&ndash;19B</span></div>
+          <div class="aux-col-label"><span>2. LTX-2 + OmniNFT</span><span>19B AV RL</span></div>
+          <div class="aux-col-label col-warn"><span>3. LTX-2.3 + OmniNFT</span><span>22B AV RL</span></div>
+          <div class="aux-col-label col-ours"><span>4. CenterFlow-H3 (Ours)</span><span>33B &middot; 11.83 HPSv3</span></div>
+        </div>
+
+        <div class="aux-rows-stack" id="aux-rows-stack"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       SECTION 02: Robotic Manipulation — 3.36B pi0.5 VLA & Pure-ODE Control
+       ======================================================================= -->
+  <section class="section section-alt" id="robotics">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-index">02 / Robotic Manipulation &middot; 3.36B \(\pi_{0.5}\) VLA &amp; Pure-ODE Control</span>
+        <h2 class="section-title">Embodied Manipulation: 3.36B \(\pi_{0.5}\) VLA &amp; Zero-Noise Pure ODE</h2>
+        <p class="section-lead">
+          Continuous robotic control tests CenterFlow in episodic tasks with sparse binary completion rewards and deterministic ODE action chunks. All rollouts below are rendered directly from our trained checkpoints from identical initial states across <strong>LIBERO-Long (Multi-Stage)</strong>, <strong>Robomimic Zero-Noise Pure ODE</strong>, and <strong>ManiSkill3 (IND &amp; OOD)</strong>.
+        </p>
+      </div>
+
+      <!-- Suite Switcher -->
+      <div class="robo-suite-bar" role="tablist" aria-label="Robotics Benchmark Suites">
+        <button type="button" class="robo-suite-btn active" data-robo-suite="libero_long">
+          <span class="robo-suite-top">
+            <span class="robo-suite-name">LIBERO-Long &middot; Multi-Stage</span>
+            <span class="robo-suite-metric">82.0% (+39.0 pp)</span>
+          </span>
+          <span class="robo-suite-sub">3-way long-horizon sequential manipulation (3.36B \(\pi_{0.5}\): Base SFT vs. Flow-SDE PPO vs. CenterFlow)</span>
+        </button>
+
+        <button type="button" class="robo-suite-btn" data-robo-suite="robomimic">
+          <span class="robo-suite-top">
+            <span class="robo-suite-name">Robomimic &middot; Pure ODE</span>
+            <span class="robo-suite-metric">99.5% vs. 0.5%</span>
+          </span>
+          <span class="robo-suite-sub">4-way 14-DoF bimanual handoff &amp; peg insertion isolating decoupled \(v_\phi\) vs. self-velocity collapse</span>
+        </button>
+
+        <button type="button" class="robo-suite-btn" data-robo-suite="maniskill3">
+          <span class="robo-suite-top">
+            <span class="robo-suite-name">ManiSkill3 &middot; IND &amp; OOD</span>
+            <span class="robo-suite-metric">91.4% IND / 67.0% OOD</span>
+          </span>
+          <span class="robo-suite-sub">4-way matched WidowX rollouts across In-Distribution and Vision, Semantic &amp; Execution OOD shifts</span>
+        </button>
+      </div>
+
+      <!-- Synchronized Multi-Way Robotics Video Arena -->
+      <div class="robo-arena-shell">
+        <div class="robo-scene-tabs" id="robo-scene-tabs" role="tablist"></div>
+
+        <div class="robo-transport-bar">
+          <div class="robo-transport-left">
+            <button type="button" class="robo-btn robo-btn-primary" id="robo-btn-toggle">Pause All</button>
+            <button type="button" class="robo-btn" id="robo-btn-restart">Restart</button>
+            <div class="robo-scrubber-wrap">
+              <input type="range" id="robo-scrubber" min="0" max="100" step="0.5" value="0" aria-label="Robotics timeline scrubber">
+              <span class="robo-time-readout" id="robo-time-readout">0.0s / 5.0s</span>
+            </div>
+          </div>
+          <div class="robo-speed-group" role="group" aria-label="Playback Speed">
+            <span class="robo-speed-label">Speed:</span>
+            <button type="button" class="robo-speed-btn" data-robo-speed="0.5">0.5&times;</button>
+            <button type="button" class="robo-speed-btn active" data-robo-speed="1">1&times;</button>
+            <button type="button" class="robo-speed-btn" data-robo-speed="1.5">1.5&times;</button>
+          </div>
+        </div>
+
+        <div class="robo-video-grid" id="robo-video-grid"></div>
+
+        <div class="robo-diagnosis-bar">
+          <div>
+            <span class="robo-diag-tag" id="robo-diag-tag"></span>
+            <span class="robo-diag-instr" id="robo-diag-instr"></span>
+          </div>
+          <span class="robo-diag-note" id="robo-diag-note"></span>
+        </div>
+      </div>
+
+      <!-- Experimental Evidence Strip -->
+      <div class="robo-insight-grid">
+        <div class="robo-insight-card">
+          <div class="robo-insight-stat">39&times;&ndash;107&times; Lower Velocity MSE</div>
+          <h4>Zero-Noise Pure ODE Stability</h4>
+          <p>
+            Under strictly zero-noise ODE rollouts (\(\sigma{=}0\)), self-velocity baselines collapse to <strong>0.5% / 0.0%</strong> on bimanual <code>Transport</code>, while decoupled \(v_\phi\) reaches <strong>99.5% final (100% peak)</strong>.
+          </p>
+        </div>
+
+        <div class="robo-insight-card">
+          <div class="robo-insight-stat">~4&times; Faster Wall-Clock</div>
+          <h4>Frozen-VLM Prefix KV Caching</h4>
+          <p>
+            Caching the frozen PaliGemma prefix cuts ManiSkill3 per-epoch latency by <strong>1.5&times;</strong> while surpassing PPO&rsquo;s peak in <strong>2.7&ndash;2.9&times; fewer epochs</strong> and reaching <strong>92.5%</strong> online.
+          </p>
+        </div>
+
+        <div class="robo-insight-card">
+          <div class="robo-insight-stat">+28.0 pp on MT50 Very Hard</div>
+          <h4>50-Task MetaWorld Breakthrough</h4>
+          <p>
+            In <strong>2.25&times; fewer epochs</strong> than official PPO, CenterFlow reaches <strong>78.2%</strong> 4-tier average (<strong>+8.9 pp</strong>) and <strong>82.0%</strong> on Very Hard tasks, plus <strong>+11.6 pp</strong> under zero-noise Pure ODE.
+          </p>
+        </div>
+
+        <div class="robo-insight-card">
+          <div class="robo-insight-stat">+10.7 pp Zero-Shot Retention</div>
+          <h4>LIBERO Accuracy &amp; OOD Transfer</h4>
+          <p>
+            Achieves <strong>94.8%</strong> Goal, <strong>82.0%</strong> Long, and <strong>93.8%</strong> Spatial under Clean ODE, while retaining <strong>+10.7 pp</strong> higher zero-shot accuracy across unseen LIBERO suites.
+          </p>
+        </div>
+      </div>
+
+      <div class="two-fig-grid">
+        <div class="figure-frame" style="margin-top:0">
+          <img src="assets/figures/robotics_results.png?v=20261214" alt="Robotic manipulation scaling across zero-noise pure ODE Robomimic control and 3.36B pi0.5 VLA">
+          <div class="figure-caption">
+            <strong>Robotic Manipulation Scaling.</strong> <strong>(a&ndash;b)</strong> Strictly zero-noise pure ODE (\(\sigma{=}0\)) across Robomimic state and RGB tasks: CenterFlow reaches 84.3&ndash;100% while self-velocity methods collapse. <strong>(c&ndash;d)</strong> 3.36B \(\pi_{0.5}\) VLA scaling on ManiSkill3 online convergence and MetaWorld MT50 difficulty tiers (+28.0 pp Very Hard).
+          </div>
+        </div>
+
+        <div class="figure-frame" style="margin-top:0">
+          <img src="assets/figures/appendix_robotics_curves.png?v=20261214" alt="Extended robotics ablations across Robomimic, LIBERO, ManiSkill3 OOD, and MetaWorld">
+          <div class="figure-caption">
+            <strong>Controlled Robotics Diagnostics.</strong> <strong>(a)</strong> Fresh \((\epsilon, t)\) sampling and exploration-noise ablations on ViT-pixel <code>Square-Img</code>. <strong>(b)</strong> LIBERO Spatial &amp; Long learning curves. <strong>(c)</strong> ManiSkill3 IND &amp; Vision/Semantic/Execution OOD breakdown. <strong>(d)</strong> MetaWorld MT50 convergence &amp; zero-noise Pure ODE comparison.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       SECTION 03: Few-Step DMD2 Split-Curtain Gallery
+       ======================================================================= -->
+  <section class="section" id="dmd-wall">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-index">03 / Few-Step Text-to-Image Distillation</span>
+        <h2 class="section-title">4-Step &amp; 2-Step CFG-Free DMD2 Gallery: Drag to Compare</h2>
+        <p class="section-lead">
+          Because CenterFlow aligns all five text-to-image rewards simultaneously without off-manifold drift, its teacher distills cleanly into <strong>4-step (0.904 GenEval / 0.925 OCR)</strong> and <strong>2-step (0.851 GenEval / 0.863 OCR)</strong> CFG-free DMD2 students. Drag any split curtain below or toggle between 4-Step and 2-Step.
+        </p>
+      </div>
+
+      <div class="dmd-toolbar">
+        <div class="dmd-toolbar-left">
+          <div class="step-mode-toggle" role="group" aria-label="DMD2 Step Count">
+            <button type="button" class="step-mode-btn active" data-stepmode="4s">4-Step CFG-Free</button>
+            <button type="button" class="step-mode-btn" data-stepmode="2s">2-Step CFG-Free</button>
+          </div>
+          <button type="button" class="pill-btn active dmd-cat-btn" data-cat="all">All</button>
+          <button type="button" class="pill-btn dmd-cat-btn" data-cat="OCR">Scene Text</button>
+          <button type="button" class="pill-btn dmd-cat-btn" data-cat="GenEval">Compositional</button>
+          <button type="button" class="pill-btn dmd-cat-btn" data-cat="PickScore">Photorealism</button>
+        </div>
+
+        <div class="dmd-toolbar-right">
+          <label class="master-sweep-wrap" for="dmd-master-slider">
+            <span>Sweep All:</span>
+            <input type="range" id="dmd-master-slider" min="5" max="95" value="50">
+          </label>
+        </div>
+      </div>
+
+      <div class="dmd-wall-grid" id="dmd-wall-grid"></div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       SECTION 04: Single-Stage Multi-Reward RL Progression Gallery
+       ======================================================================= -->
+  <section class="section section-alt" id="mr-gallery">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-index">04 / Single-Stage Multi-Reward RL</span>
+        <h2 class="section-title">Watching Typography, Binding &amp; Aesthetics Emerge</h2>
+        <p class="section-lead">
+          Unlike sequential multi-stage pipelines, CenterFlow optimizes GenEval, OCR, PickScore, HPSv2, and CLIPScore jointly in a single CFG-free run. Inspect held-out progression from the pretrained base model to the converged policy; click any image to zoom.
+        </p>
+      </div>
+
+      <div class="mr-col-headers">
+        <div class="mr-col-head">Pretrained Base <span>0.587 GE / 0.562 OCR</span></div>
+        <div class="mr-col-head">Early RL <span>Initial Alignment</span></div>
+        <div class="mr-col-head">Mid-Stage RL <span>Layout Convergence</span></div>
+        <div class="mr-col-head mr-head-ours">CenterFlow (Ours) <span>0.906 GE / 0.946 OCR</span></div>
+      </div>
+
+      <div class="mr-gallery-grid" id="mr-gallery-grid"></div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       SECTION 05: Guided Anti-Reward-Hacking & Failure-Mode Diagnosis
+       ======================================================================= -->
+  <section class="section" id="elucidation">
+    <div class="container">
+      <div class="section-header-row">
+        <div class="section-header">
+          <span class="section-index">05 / Failure-Mode &amp; Guidance Diagnosis</span>
+          <h2 class="section-title">Eliminating 2D Sticker Reward Hacking, Collapse &amp; CFG Overshoot</h2>
+          <p class="section-lead">
+            Under guided rollouts (\(\mathrm{CFG}=4.5\)), naive baselines fail in distinct ways: <strong>Group-R</strong> collapses into dark silhouettes; <strong>DiffusionART</strong> games scalar OCR by pasting synthetic 2D sticker boxes onto scenes; and <strong>Frozen Guided Ref</strong> suffers Tweedie overshoot. <strong>CenterFlow</strong> renders authentic 3D scene-integrated text and faithful geometry.
+          </p>
+        </div>
+
+        <div class="explorer-toolbar" style="margin-bottom:0">
+          <button type="button" class="pill-btn cfg-filter-btn active" data-cfgfilter="featured">Featured</button>
+          <button type="button" class="pill-btn cfg-filter-btn" data-cfgfilter="all">All Comparisons</button>
+          <button type="button" class="pill-btn cfg-filter-btn" data-cfgfilter="ocr">Scene Text</button>
+          <button type="button" class="pill-btn cfg-filter-btn" data-cfgfilter="comp">Binding &amp; 33B Video</button>
+        </div>
+      </div>
+
+      <div class="cfg-rows-stack" id="cfg-rows-stack"></div>
+
+      <div class="expand-center-wrap">
+        <button type="button" class="btn btn-secondary" id="btn-toggle-all-cfg">Show All Comparisons</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       SECTION 06: Unified Formulation & Updated Method Architecture
+       ======================================================================= -->
+  <section class="section section-alt" id="theory">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-index">06 / Method &amp; Theoretical Foundation</span>
+        <h2 class="section-title">ODE Flow Alignment Is Conditional Covariance Estimation</h2>
+        <p class="section-lead">
+          Matching the KL-regularized reward-tilted marginal velocity reduces to a single statistical object&mdash;and exposes why online flow RL must decouple the <strong>rollout generator</strong> \(v_{\mathrm{old}}\) from the <strong>conditional velocity estimator</strong> \(\mathbb{E}[u_t \mid x_t, c]\).
+        </p>
+      </div>
+
+      <div class="theory-grid">
+        <div class="prose">
+          <p>
+            Given terminal rollouts \(x_0 \sim p_{\mathrm{roll}}(\cdot \mid c)\) re-noised along \(x_t = (1-t)x_0 + t\epsilon\) with conditional velocity \(u_t = \epsilon - x_0\), first-order expansion of the optimal tilted velocity \(v_t^\star(x_t, c)\) around small inverse temperature \(\tau = 1/\beta\) yields:
+          </p>
+
+          <div class="equation-box">
+            $$v_t^\star(x_t, c) - \mathbb{E}[u_t \mid x_t, c] = \tau\,\mathrm{Cov}\!\big(r(x_0),\, u_t \mid x_t, c\big) + \mathcal{O}(\tau^2)$$
+            $$\mathrm{Cov}\!\big(r(x_0), u_t \mid x_t, c\big) = \mathbb{E}\!\Big[\big(r(x_0) - \underbrace{\mathbb{E}[r(x_0) \mid x_t, c]}_{\text{State value } V(x_t, t, c)}\big)\big(u_t - \underbrace{\mathbb{E}[u_t \mid x_t, c]}_{\text{Marginal velocity } \bar{u}_t}\big) \,\Big|\, x_t, c\Big]$$
+            <div class="equation-caption">
+              Proposition 1: Likelihood-free ODE alignment requires simultaneously centering terminal rewards and conditional velocities at the intermediate state \((x_t, t, c)\).
+            </div>
+          </div>
+
+          <p>
+            Prior likelihood-free ODE objectives approximate this covariance with biased centers: pooling across prompts (Group-R, DiffusionART) drops state conditioning, while reusing \(v_{\mathrm{old}}\) as its own center (DiffusionNFT, RoboFFT-F) feeds generator&ndash;estimator mismatch back into every policy step.
+          </p>
+        </div>
+
+        <div class="pillars-list">
+          <div class="pillar-row">
+            <h3 class="pillar-title">
+              <span>1. Decoupled Aux Flow \(v_\phi(x_t, t, c)\)</span>
+              <span class="pillar-tag">Unweighted FM</span>
+            </h3>
+            <p class="pillar-desc">
+              Trained via reward-free flow matching on live rollouts to track the true forward marginal velocity&mdash;agnostic to CFG, distillation, coarse ODE steps, or exploration noise.
+            </p>
+          </div>
+
+          <div class="pillar-row">
+            <h3 class="pillar-title">
+              <span>2. Stop-Gradient Value Head \(V_\psi(\mathrm{sg}[h_\phi])\)</span>
+              <span class="pillar-tag">Fused Pass</span>
+            </h3>
+            <p class="pillar-desc">
+              Attached onto detached hidden states of \(v_\phi\) to predict \(\mathbb{E}[r(x_0) \mid x_t, c]\) in the same forward/backward pass with zero reward-gradient leakage.
+            </p>
+          </div>
+
+          <div class="pillar-row">
+            <h3 class="pillar-title">
+              <span>3. LOO Tower-Law Calibration</span>
+              <span class="pillar-tag">Zero Bias</span>
+            </h3>
+            <p class="pillar-desc">
+              Leave-one-out mean restoration and optimal variance shrinkage \(\alpha_{r,-i}\) enforce the law of total expectation on every mini-batch, removing finite-sample lag.
+            </p>
+          </div>
+
+          <div class="pillar-row">
+            <h3 class="pillar-title">
+              <span>4. Episodic Robotics Extension</span>
+              <span class="pillar-tag">Zero PPO Ratios</span>
+            </h3>
+            <p class="pillar-desc">
+              For continuous manipulation MDPs, CenterFlow combines episodic GAE advantages with fresh \((\epsilon, t)\) decoupled \(v_\phi\) centering and frozen-VLM KV caching.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="figure-frame">
+        <img src="assets/figures/method_centerflow.png?v=20261214" alt="Geometric intuition and architecture of CenterFlow">
+        <div class="figure-caption">
+          <strong>Geometric Intuition and Architecture of CenterFlow.</strong> <strong>(Top)</strong> Prior ODE methods either conflate the generator with the velocity estimator (<strong>a</strong>, self-velocity drift) or pool across the prompt (<strong>b</strong>, state-blind centering); <strong>CenterFlow (c)</strong> decouples both state-conditional centers with leave-one-out (LOO) calibration. <strong>(Bottom)</strong> A reward-free auxiliary flow \(v_\phi\) and stop-gradient value head \(V_\psi\) calibrate the centered covariance target before anchored regression updates the policy \(v_\theta\).
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       SECTION 07: Scaling Co-Design & Exact 2D Verification
+       ======================================================================= -->
+  <section class="section" id="codesign">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-index">07 / Scaling Co-Design &amp; Exact Verification</span>
+        <h2 class="section-title">From Exact 2D Posteriors to 33B Audio-Video</h2>
+        <p class="section-lead">
+          Every algorithmic component is validated against closed-form non-Gaussian 2D posteriors before scaling to 33B long-horizon joint audio-video synthesis.
+        </p>
+      </div>
+
+      <div class="codesign-grid">
+        <div class="codesign-block">
+          <div class="codesign-stat">1.4&times;&ndash;1.8&times; Faster Rollouts</div>
+          <h3>Shared-Route 3D Sparse Attention</h3>
+          <p>
+            Replaying identical top-\(K\) block routes across \(v_{\mathrm{old}}\), \(v_\phi\), and \(v_\theta\) prevents routing-drift collapse and remains directly compatible with full-attention inference.
+          </p>
+        </div>
+
+        <div class="codesign-block">
+          <div class="codesign-stat">Memory-Consolidated HSDP</div>
+          <h3>Single-Pass Fused Auxiliary</h3>
+          <p>
+            Hybrid sharding and a shared \((v_\phi, V_\psi)\) forward/backward pass fit full 10-second 33B audio-video training cleanly alongside policy optimization.
+          </p>
+        </div>
+
+        <div class="codesign-block">
+          <div class="codesign-stat">Zero Exposed Reward Stall</div>
+          <h3>Asynchronous Multimodal Scoring</h3>
+          <p>
+            Offloading video/audio decoding and all six reward models to an asynchronous server overlaps evaluation completely behind policy updates.
+          </p>
+        </div>
+      </div>
+
+      <div class="two-fig-grid">
+        <div class="figure-frame" style="margin-top:0">
+          <img src="assets/figures/elucidation_curves.png?v=20261214" alt="Elucidation progression curves on SD3.5 and 33B MiniMax-H3">
+          <div class="figure-caption">
+            <strong>Controlled Elucidation Progression.</strong> Replacing coupled or reverse-pooled centers with decoupled \(v_\phi\), LOO calibration, and \(V_\psi\) yields monotonic gains at 3.5&times; lower 33B velocity drift than DiffusionNFT.
+          </div>
+        </div>
+
+        <div class="figure-frame" style="margin-top:0">
+          <img src="assets/figures/gmm2d_benchmark.png?v=20261214" alt="Exact 2D non-Gaussian posterior benchmark">
+          <div class="figure-caption">
+            <strong>Exact 2D Posterior Verification.</strong> Across four non-Gaussian geometries and 120 controlled runs, CenterFlow is the <em>only</em> method solving all 20/20 seeds with 3.5&times; higher mode coverage.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       SECTION 08: Quantitative Benchmarks Explorer
+       ======================================================================= -->
+  <section class="section section-alt" id="benchmarks">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-index">08 / Quantitative Results</span>
+        <h2 class="section-title">Comprehensive Benchmark Suite</h2>
+        <p class="section-lead">
+          Held-out evaluation across 33B joint audio-video synthesis, 3.36B \(\pi_{0.5}\) VLA &amp; Robomimic robotics, few-step text-to-image distillation, and controlled single-reward ablations.
+        </p>
+      </div>
+
+      <div class="table-tabs" role="tablist">
+        <button type="button" class="pill-btn table-tab-btn active" data-table="tab-av33b">33B Audio-Video</button>
+        <button type="button" class="pill-btn table-tab-btn" data-table="tab-robotics">Robotics &amp; 3.36B VLA</button>
+        <button type="button" class="pill-btn table-tab-btn" data-table="tab-dmd">Text-to-Image &amp; DMD2</button>
+        <button type="button" class="pill-btn table-tab-btn" data-table="tab-eluc">Controlled Ablations</button>
+      </div>
+
+      <!-- Table 1: 33B Joint Audio-Video -->
+      <div class="table-panel active" id="tab-av33b">
+        <table class="bench-table">
+          <thead>
+            <tr>
+              <th>Model / Alignment Method</th>
+              <th>Params</th>
+              <th>HPSv3 &uarr;</th>
+              <th>VideoAlign &uarr;</th>
+              <th>AudioBox &uarr;</th>
+              <th>CLAP &uarr;</th>
+              <th>DeSync &uarr;</th>
+              <th>ImageBind &uarr;</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-group"><td colspan="8">5-Second Joint Audio-Video Generation (Held-Out Compass Benchmark)</td></tr>
+            <tr>
+              <td>DiffusionART-HunyuanVideo (Video-Only RL)</td>
+              <td>13B</td>
+              <td>9.09</td>
+              <td>1.84</td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
+            </tr>
+            <tr>
+              <td>LTX-2 + OmniNFT (Open-Source Joint AV RL)</td>
+              <td>19B</td>
+              <td>9.78</td>
+              <td>2.28</td>
+              <td>0.379</td>
+              <td>0.617</td>
+              <td>0.836</td>
+              <td>0.219</td>
+            </tr>
+            <tr>
+              <td>LTX-2.3 + OmniNFT (Open-Source Joint AV RL)</td>
+              <td>22B</td>
+              <td>9.23</td>
+              <td>2.30</td>
+              <td>0.389</td>
+              <td class="best">0.623</td>
+              <td>0.792</td>
+              <td>0.248</td>
+            </tr>
+            <tr>
+              <td>MiniMax-H3 Base (Pretrained)</td>
+              <td>33B</td>
+              <td>9.52</td>
+              <td>2.13</td>
+              <td>0.368</td>
+              <td>0.622</td>
+              <td>0.816</td>
+              <td>0.251</td>
+            </tr>
+            <tr>
+              <td>CenterFlow-H3 (Hybrid Sparse)</td>
+              <td>33B</td>
+              <td>11.71</td>
+              <td>2.33</td>
+              <td class="best">0.439</td>
+              <td>0.615</td>
+              <td class="best">0.948</td>
+              <td>0.243</td>
+            </tr>
+            <tr class="row-ours">
+              <td>CenterFlow-H3 (Full Attn, Ours)</td>
+              <td>33B</td>
+              <td class="best">11.83 (+24.3%)</td>
+              <td class="best">2.72 (+27.8%)</td>
+              <td>0.436 (+18.5%)</td>
+              <td>0.621</td>
+              <td>0.931 (+14.1%)</td>
+              <td class="best">0.261 (+4.1%)</td>
+            </tr>
+
+            <tr class="row-group"><td colspan="8">10-Second Long-Horizon Joint Audio-Video Generation</td></tr>
+            <tr>
+              <td>LTX-2 + OmniNFT</td>
+              <td>19B</td>
+              <td>9.86</td>
+              <td>2.56</td>
+              <td>0.393</td>
+              <td>0.640</td>
+              <td>0.685</td>
+              <td>0.205</td>
+            </tr>
+            <tr>
+              <td>LTX-2.3 + OmniNFT</td>
+              <td>22B</td>
+              <td>9.36</td>
+              <td>2.63</td>
+              <td>0.402</td>
+              <td>0.625</td>
+              <td>0.647</td>
+              <td>0.220</td>
+            </tr>
+            <tr>
+              <td>MiniMax-H3 Base (Pretrained)</td>
+              <td>33B</td>
+              <td>9.48</td>
+              <td>2.66</td>
+              <td>0.385</td>
+              <td class="best">0.648</td>
+              <td>0.639</td>
+              <td>0.260</td>
+            </tr>
+            <tr>
+              <td>CenterFlow-H3 (Hybrid Sparse)</td>
+              <td>33B</td>
+              <td>11.55</td>
+              <td>2.72</td>
+              <td class="best">0.440</td>
+              <td>0.638</td>
+              <td class="best">0.894</td>
+              <td>0.254</td>
+            </tr>
+            <tr class="row-ours">
+              <td>CenterFlow-H3 (Full Attn, Ours)</td>
+              <td>33B</td>
+              <td class="best">11.82 (+24.7%)</td>
+              <td class="best">3.18 (+19.6%)</td>
+              <td>0.433 (+12.5%)</td>
+              <td>0.638</td>
+              <td>0.869 (+35.9%)</td>
+              <td class="best">0.268 (+3.2%)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Table 2: 3.36B pi0.5 VLA & Robomimic Robotics -->
+      <div class="table-panel" id="tab-robotics">
+        <table class="bench-table">
+          <thead>
+            <tr>
+              <th>Method (Clean ODE Evaluation %)</th>
+              <th>LIBERO Goal</th>
+              <th>LIBERO Long</th>
+              <th>LIBERO Spatial</th>
+              <th>MS3 IND</th>
+              <th>MS3 OOD-13</th>
+              <th>MT50 4-Tier</th>
+              <th>MT50 Very Hard</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-group"><td colspan="8">3.36B \(\pi_{0.5}\) VLA Online RL (LIBERO, ManiSkill3 Core-14 &amp; MetaWorld MT50)</td></tr>
+            <tr>
+              <td>Base \(\pi_{0.5}\) SFT</td>
+              <td>82.6</td>
+              <td>43.0</td>
+              <td>81.8</td>
+              <td>60.9</td>
+              <td>40.1</td>
+              <td>44.2</td>
+              <td>33.0</td>
+            </tr>
+            <tr>
+              <td>Flow-Noise PPO</td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
+              <td>80.5</td>
+              <td>62.4</td>
+              <td>67.0</td>
+              <td>49.0</td>
+            </tr>
+            <tr>
+              <td>Flow-SDE PPO</td>
+              <td>90.4 / 91.8*</td>
+              <td>78.6 / 80.6*</td>
+              <td>92.0*</td>
+              <td>82.0</td>
+              <td>61.1</td>
+              <td>69.3</td>
+              <td>54.0</td>
+            </tr>
+            <tr class="row-ours">
+              <td>CenterFlow (Ours)</td>
+              <td class="best">94.8 (+4.4)</td>
+              <td class="best">82.0</td>
+              <td class="best">93.8</td>
+              <td class="best">91.4 (+9.4)</td>
+              <td class="best">67.0 (+5.9)</td>
+              <td class="best">78.2 (+8.9)</td>
+              <td class="best">82.0 (+28.0)</td>
+            </tr>
+
+            <tr class="row-group"><td colspan="8">ManiSkill3 OOD Breakdown &amp; MetaWorld Zero-Noise Pure ODE (\(\sigma{=}0\))</td></tr>
+            <tr>
+              <td>ManiSkill3 OOD Axes (Base / PPO / CenterFlow)</td>
+              <td colspan="2">Vision: 49.1 / 74.5 / <strong style="color:#0F766E">83.3</strong></td>
+              <td colspan="2">Semantic: 37.8 / 54.8 / <strong style="color:#0F766E">59.7</strong></td>
+              <td colspan="2">Execution: 28.9 / 49.0 / <strong style="color:#0F766E">51.8</strong></td>
+              <td class="best">~4&times; Faster</td>
+            </tr>
+            <tr class="row-ours">
+              <td>MetaWorld MT50 Strictly Zero-Noise Pure ODE (\(\sigma{=}0\))</td>
+              <td colspan="3">DiffusionNFT Pure ODE: 46.8% (4-tier)</td>
+              <td colspan="4" class="best">CenterFlow Pure ODE: 58.4% (+11.6 pp)</td>
+            </tr>
+
+            <tr class="row-group"><td colspan="8">Robomimic Zero-Noise Pure ODE (\(\sigma{=}0\)) &amp; ViT-Pixel Ablations</td></tr>
+            <tr>
+              <td>Zero-Noise Pure ODE: RoboFFT-F / AnchOld / FPO</td>
+              <td colspan="2">Transport: <span class="warn-val">0.5</span> / <span class="warn-val">0.0</span> / 44.5</td>
+              <td>Can-Img: 55.5</td>
+              <td colspan="2">Transport-Img: 43.0</td>
+              <td colspan="2">Square-Img: 45.0 (NFT: 47.0)</td>
+            </tr>
+            <tr class="row-ours">
+              <td>CenterFlow Zero-Noise Pure ODE (\(\sigma{=}0\), Ours)</td>
+              <td colspan="2" class="best">Transport: 99.5 (100% pk)</td>
+              <td class="best">Can-Img: 100.0</td>
+              <td colspan="2" class="best">Transport-Img: 97.0</td>
+              <td colspan="2" class="best">Square-Img: 84.3</td>
+            </tr>
+            <tr>
+              <td>Square-Img ViT-RGB (With Exploration Noise)</td>
+              <td colspan="2">DiffNFT No-EMA: <span class="warn-val">0.0</span> &middot; EMA: 58.5</td>
+              <td colspan="2">ReinFlow: 75.5 &middot; PPO: 82.5</td>
+              <td colspan="3" class="best">CenterFlow: 91.5 (94.0 peak)</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="table-footnote">
+          *Matched / peak Flow-SDE PPO rates on LIBERO; CenterFlow also retains +10.7 pp higher cross-suite zero-shot transfer (52.7% vs. 42.0%) and reaches MetaWorld MT50 peak in 2.25&times; fewer epochs. Full per-task tables appear in the paper appendix.
+        </div>
+      </div>
+
+      <!-- Table 3: 5-Way Multi-Reward & Few-Step DMD2 -->
+      <div class="table-panel" id="tab-dmd">
+        <table class="bench-table">
+          <thead>
+            <tr>
+              <th>Model / Pipeline (SD3.5-Medium)</th>
+              <th>Steps (CFG)</th>
+              <th>NFE &darr;</th>
+              <th>GenEval &uarr;</th>
+              <th>OCR &uarr;</th>
+              <th>PickScore &uarr;</th>
+              <th>HPSv2 &uarr;</th>
+              <th>CLIPScore &uarr;</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-group"><td colspan="8">Multi-Step Teachers</td></tr>
+            <tr>
+              <td>SD3.5-Medium Base (Guided)</td>
+              <td>40 (4.5)</td>
+              <td>80</td>
+              <td>0.630</td>
+              <td>0.625</td>
+              <td>22.39</td>
+              <td>0.305</td>
+              <td>29.58</td>
+            </tr>
+            <tr>
+              <td>SD3.5-Medium Base (CFG-Free)</td>
+              <td>40 (1.0)</td>
+              <td>40</td>
+              <td>0.587</td>
+              <td>0.562</td>
+              <td>21.63</td>
+              <td>0.282</td>
+              <td>28.43</td>
+            </tr>
+            <tr>
+              <td>DiffusionART-MR (5-Way Joint)</td>
+              <td>40 (1.0)</td>
+              <td>40</td>
+              <td>0.649</td>
+              <td>0.592</td>
+              <td>21.84</td>
+              <td>0.291</td>
+              <td>28.88</td>
+            </tr>
+            <tr>
+              <td>DiffusionNFT-MR (5-Stage Sequential)</td>
+              <td>50 (4.5)</td>
+              <td>100</td>
+              <td>0.890</td>
+              <td>0.860</td>
+              <td>23.22</td>
+              <td>0.351</td>
+              <td>28.62</td>
+            </tr>
+            <tr class="row-ours">
+              <td>CenterFlow Teacher (Single-Stage Joint RL)</td>
+              <td>40 (1.0)</td>
+              <td>40</td>
+              <td class="best">0.906</td>
+              <td class="best">0.946</td>
+              <td class="best">23.35</td>
+              <td class="best">0.362</td>
+              <td class="best">29.78</td>
+            </tr>
+            <tr class="row-group"><td colspan="8">Few-Step CFG-Free Distilled Students</td></tr>
+            <tr>
+              <td>Base DMD2 Student (4-Step)</td>
+              <td>4 (1.0)</td>
+              <td>4</td>
+              <td>0.556</td>
+              <td>0.561</td>
+              <td>22.26</td>
+              <td>0.306</td>
+              <td>28.61</td>
+            </tr>
+            <tr>
+              <td>Base DMD2 Student (2-Step)</td>
+              <td>2 (1.0)</td>
+              <td>2</td>
+              <td>0.520</td>
+              <td>0.433</td>
+              <td>21.48</td>
+              <td>0.281</td>
+              <td>28.31</td>
+            </tr>
+            <tr class="row-ours">
+              <td>CenterFlow + DMD2 Student (4-Step, Ours)</td>
+              <td>4 (1.0)</td>
+              <td>4</td>
+              <td class="best">0.904 (+34.8%)</td>
+              <td class="best">0.925 (+36.4%)</td>
+              <td class="best">23.31</td>
+              <td class="best">0.363</td>
+              <td>28.79</td>
+            </tr>
+            <tr class="row-ours">
+              <td>CenterFlow + DMD2 Student (2-Step, Ours)</td>
+              <td>2 (1.0)</td>
+              <td>2</td>
+              <td class="best">0.851 (+33.1%)</td>
+              <td class="best">0.863 (+43.0%)</td>
+              <td>22.76</td>
+              <td>0.340</td>
+              <td>28.14</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Table 4: Controlled CFG=1.0 & CFG=4.5 Elucidation -->
+      <div class="table-panel" id="tab-eluc">
+        <table class="bench-table">
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>CFG=1.0 GenEval</th>
+              <th>CFG=1.0 OCR</th>
+              <th>CFG=4.5 GenEval</th>
+              <th>CFG=4.5 OCR</th>
+              <th>CFG=4.5 PickScore</th>
+              <th>33B H3 HPSv3</th>
+              <th>33B Drift &darr;</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Pretrained Base Policy</td>
+              <td>0.141</td>
+              <td>0.144</td>
+              <td>0.701</td>
+              <td>0.619</td>
+              <td>0.500</td>
+              <td>9.28</td>
+              <td>0.000</td>
+            </tr>
+            <tr>
+              <td>Group-R (Reverse Mean Pool)</td>
+              <td>0.114</td>
+              <td>0.143</td>
+              <td class="warn-val">0.289</td>
+              <td class="warn-val">0.002</td>
+              <td>&mdash;</td>
+              <td>9.24</td>
+              <td>0.052</td>
+            </tr>
+            <tr>
+              <td>DiffusionART (Anchored Reverse)</td>
+              <td>0.846</td>
+              <td>0.818</td>
+              <td>&mdash;</td>
+              <td class="warn-val">0.953* (Sticker)</td>
+              <td>&mdash;</td>
+              <td>9.37</td>
+              <td>0.056</td>
+            </tr>
+            <tr>
+              <td>DiffusionNFT (Self-Velocity)</td>
+              <td>0.621</td>
+              <td>0.779</td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
+              <td>10.26</td>
+              <td class="warn-val">0.514 (3.5&times;)</td>
+            </tr>
+            <tr>
+              <td>Mismatched Guided Ref (\(\mathrm{CFG}=4.5\))</td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
+              <td class="warn-val">0.442</td>
+              <td class="warn-val">0.387</td>
+              <td>0.852</td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
+            </tr>
+            <tr>
+              <td>Frozen Unguided Ref (\(\mathrm{CFG}=1.0\))</td>
+              <td>0.885</td>
+              <td>0.922</td>
+              <td>0.955</td>
+              <td class="warn-val">0.350 (Drift)</td>
+              <td>0.888</td>
+              <td>11.98</td>
+              <td>0.132</td>
+            </tr>
+            <tr class="row-ours">
+              <td>CenterFlow (Ours)</td>
+              <td class="best">0.954 (0.977 pk)</td>
+              <td class="best">0.974</td>
+              <td class="best">0.982</td>
+              <td class="best">0.968 (Clean)</td>
+              <td class="best">0.913</td>
+              <td class="best">13.10 (+41.2%)</td>
+              <td class="best">0.148</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="table-footnote">
+          *Under \(\mathrm{CFG}=4.5\), DiffusionART achieves high scalar OCR by fabricating floating 2D sticker overlays, whereas CenterFlow renders natural 3D scene-integrated typography with minimal velocity drift.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       SECTION 09: Citation & BibTeX
+       ======================================================================= -->
+  <section class="section" id="citation">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-index">09 / Citation</span>
+        <h2 class="section-title">BibTeX</h2>
+      </div>
+
+      <div class="bibtex-wrap">
+        <button type="button" class="copy-btn" id="btn-copy-bibtex">Copy BibTeX</button>
+        <pre id="bibtex-code">@article{wang2026centerflow,
+  title   = {CenterFlow: Conditional Centering for Elucidating and Scaling Flow Alignment Across Images, Videos, and Robotics},
+  author  = {Wang, Fu-Yun and Wu, Jie and Lin, Shanchuan and Yang, Ceyuan and Chen, Sijin and He, Hao and Wang, Yuqing and Huang, Zhaoyang and Jiang, Yi and Fan, Haoqi and Li, Hongsheng},
+  journal = {ByteDance Seed Technical Report},
+  year    = {2026}
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      CenterFlow &ensp;&middot;&ensp; ByteDance Seed &ensp;&middot;&ensp; Images, 33B Audio-Video &amp; 3.36B VLA Robotics.
+    </div>
+  </footer>
+
+  <!-- Full-Resolution Image & Video Lightbox Modal -->
+  <div class="lightbox-backdrop" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-dialog">
+      <div class="lightbox-head">
+        <div class="lightbox-title" id="lightbox-title"></div>
+        <button type="button" class="lightbox-close" id="lightbox-close">Close &times;</button>
+      </div>
+      <div class="lightbox-media-area" id="lightbox-media"></div>
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script src="app.js?v=20261214j"></script>
+</body>
+</html>

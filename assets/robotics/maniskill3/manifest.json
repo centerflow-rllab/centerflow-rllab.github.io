@@ -1,0 +1,284 @@
+[
+  {
+    "slug": "ood_sem_carrot",
+    "scene": {
+      "slug": "ood_sem_carrot",
+      "category": "Semantic OOD",
+      "env_id": "PutOnPlateInScene25Carrot-v1",
+      "obj_set": "test",
+      "tag": "Semantic OOD \u00b7 Novel Objects"
+    },
+    "env_idx": 16,
+    "task": "put pepper on plate",
+    "score": 93.17,
+    "n_baselines_failed": 3,
+    "end_ok": false,
+    "smoothness": {
+      "grip_flips": 2,
+      "ee_jerk": 0.011,
+      "xyz_reversals": 0.0435
+    },
+    "outcomes": {
+      "base": {
+        "success": false,
+        "solved_step": -1
+      },
+      "nft": {
+        "success": false,
+        "solved_step": -1
+      },
+      "ppo": {
+        "success": false,
+        "solved_step": -1
+      },
+      "ours": {
+        "success": true,
+        "solved_step": 20,
+        "sustained_step": 24
+      }
+    },
+    "files": {
+      "base": "ms3_ood_sem_carrot_base.mp4",
+      "nft": "ms3_ood_sem_carrot_nft.mp4",
+      "ppo": "ms3_ood_sem_carrot_ppo.mp4",
+      "ours": "ms3_ood_sem_carrot_ours.mp4"
+    },
+    "sync_frames": 64,
+    "fps": 16
+  },
+  {
+    "slug": "ood_vis_tex05",
+    "scene": {
+      "slug": "ood_vis_tex05",
+      "category": "Vision OOD",
+      "env_id": "PutOnPlateInScene25VisionTexture05-v1",
+      "obj_set": "test",
+      "tag": "Vision OOD \u00b7 Heavy Texture Shift"
+    },
+    "env_idx": 5,
+    "task": "put plant on plate",
+    "score": 93.1,
+    "n_baselines_failed": 3,
+    "end_ok": false,
+    "smoothness": {
+      "grip_flips": 2,
+      "ee_jerk": 0.0096,
+      "xyz_reversals": 0.0345
+    },
+    "outcomes": {
+      "base": {
+        "success": false,
+        "solved_step": -1
+      },
+      "nft": {
+        "success": false,
+        "solved_step": -1
+      },
+      "ppo": {
+        "success": false,
+        "solved_step": -1
+      },
+      "ours": {
+        "success": true,
+        "solved_step": 26,
+        "sustained_step": 30
+      }
+    },
+    "files": {
+      "base": "ms3_ood_vis_tex05_base.mp4",
+      "nft": "ms3_ood_vis_tex05_nft.mp4",
+      "ppo": "ms3_ood_vis_tex05_ppo.mp4",
+      "ours": "ms3_ood_vis_tex05_ours.mp4"
+    },
+    "sync_frames": 64,
+    "fps": 16
+  },
+  {
+    "slug": "ind_main",
+    "scene": {
+      "slug": "ind_main",
+      "category": "IND",
+      "env_id": "PutOnPlateInScene25Main-v3",
+      "obj_set": "train",
+      "tag": "In-Distribution \u00b7 Tabletop Pick-Place"
+    },
+    "env_idx": 18,
+    "task": "put kitchen shovel on plate",
+    "score": 90.96,
+    "n_baselines_failed": 3,
+    "end_ok": false,
+    "smoothness": {
+      "grip_flips": 2,
+      "ee_jerk": 0.0121,
+      "xyz_reversals": 0.0882
+    },
+    "outcomes": {
+      "base": {
+        "success": false,
+        "solved_step": -1
+      },
+      "nft": {
+        "success": false,
+        "solved_step": -1
+      },
+      "ppo": {
+        "success": false,
+        "solved_step": -1
+      },
+      "ours": {
+        "success": true,
+        "solved_step": 19,
+        "sustained_step": 35
+      }
+    },
+    "files": {
+      "base": "ms3_ind_main_base.mp4",
+      "nft": "ms3_ind_main_nft.mp4",
+      "ppo": "ms3_ind_main_ppo.mp4",
+      "ours": "ms3_ind_main_ours.mp4"
+    },
+    "sync_frames": 64,
+    "fps": 16
+  },
+  {
+    "slug": "ood_vis_image",
+    "scene": {
+      "slug": "ood_vis_image",
+      "category": "Vision OOD",
+      "env_id": "PutOnPlateInScene25VisionImage-v1",
+      "obj_set": "test",
+      "tag": "Vision OOD \u00b7 Unseen Backdrop"
+    },
+    "env_idx": 17,
+    "task": "put hamburger on plate",
+    "score": 65.12,
+    "n_baselines_failed": 2,
+    "end_ok": false,
+    "smoothness": {
+      "grip_flips": 2,
+      "ee_jerk": 0.0102,
+      "xyz_reversals": 0.0833
+    },
+    "outcomes": {
+      "base": {
+        "success": true,
+        "solved_step": 21
+      },
+      "nft": {
+        "success": false,
+        "solved_step": -1
+      },
+      "ppo": {
+        "success": false,
+        "solved_step": -1
+      },
+      "ours": {
+        "success": true,
+        "solved_step": 21,
+        "sustained_step": 25
+      }
+    },
+    "files": {
+      "base": "ms3_ood_vis_image_base.mp4",
+      "nft": "ms3_ood_vis_image_nft.mp4",
+      "ppo": "ms3_ood_vis_image_ppo.mp4",
+      "ours": "ms3_ood_vis_image_ours.mp4"
+    },
+    "sync_frames": 64,
+    "fps": 16
+  },
+  {
+    "slug": "ood_exec_pos",
+    "scene": {
+      "slug": "ood_exec_pos",
+      "category": "Execution OOD",
+      "env_id": "PutOnPlateInScene25Position-v1",
+      "obj_set": "test",
+      "tag": "Execution OOD \u00b7 Shifted Placement"
+    },
+    "env_idx": 20,
+    "task": "put watering can on plate",
+    "score": 50.25,
+    "n_baselines_failed": 2,
+    "end_ok": false,
+    "smoothness": {
+      "grip_flips": 2,
+      "ee_jerk": 0.0115,
+      "xyz_reversals": 0.1212
+    },
+    "outcomes": {
+      "base": {
+        "success": false,
+        "solved_step": -1
+      },
+      "nft": {
+        "success": false,
+        "solved_step": -1
+      },
+      "ppo": {
+        "success": true,
+        "solved_step": 41
+      },
+      "ours": {
+        "success": true,
+        "solved_step": 30,
+        "sustained_step": 34
+      }
+    },
+    "files": {
+      "base": "ms3_ood_exec_pos_base.mp4",
+      "nft": "ms3_ood_exec_pos_nft.mp4",
+      "ppo": "ms3_ood_exec_pos_ppo.mp4",
+      "ours": "ms3_ood_exec_pos_ours.mp4"
+    },
+    "sync_frames": 64,
+    "fps": 16
+  },
+  {
+    "slug": "ood_sem_mcarrot",
+    "scene": {
+      "slug": "ood_sem_mcarrot",
+      "category": "Semantic OOD",
+      "env_id": "PutOnPlateInScene25MultiCarrot-v1",
+      "obj_set": "test",
+      "tag": "Semantic OOD \u00b7 Multi-Object Clutter"
+    },
+    "env_idx": 22,
+    "task": "put kitchen spoon on plate",
+    "score": 40.63,
+    "n_baselines_failed": 2,
+    "end_ok": false,
+    "smoothness": {
+      "grip_flips": 4,
+      "ee_jerk": 0.0101,
+      "xyz_reversals": 0.1053
+    },
+    "outcomes": {
+      "base": {
+        "success": false,
+        "solved_step": -1
+      },
+      "nft": {
+        "success": true,
+        "solved_step": 26
+      },
+      "ppo": {
+        "success": false,
+        "solved_step": -1
+      },
+      "ours": {
+        "success": true,
+        "solved_step": 35,
+        "sustained_step": 39
+      }
+    },
+    "files": {
+      "base": "ms3_ood_sem_mcarrot_base.mp4",
+      "nft": "ms3_ood_sem_mcarrot_nft.mp4",
+      "ppo": "ms3_ood_sem_mcarrot_ppo.mp4",
+      "ours": "ms3_ood_sem_mcarrot_ours.mp4"
+    },
+    "sync_frames": 64,
+    "fps": 16
+  }
+]
