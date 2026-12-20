@@ -1,0 +1,186 @@
+/* The reading index lives in the outer margin on both versions of the page. */
+#section-rail {
+  --pitch: clamp(26px, 4.5vh, 42px);
+  --paper: #fff;
+  --rail-line: #b8cde7;
+  --rail-ink: #607491;
+  --rail-accent: #174796;
+  --sun: #ff722e;
+  --arm: 26px;
+  position: fixed;
+  right: 7px;
+  top: calc(50% + 29px);
+  transform: translateY(-50%);
+  z-index: 114;
+  width: 30px;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#section-rail:empty,
+body:has(#guide[open], #lightbox.open, #chapters.open) #section-rail { display: none; }
+#section-rail .night, #section-rail.dark-edge {
+  --paper: var(--bg-cinema);
+  --rail-line: #748caf;
+  --rail-ink: #afc0d9;
+  --rail-accent: #a0d1ff;
+}
+#section-rail a {
+  display: grid;
+  place-items: center;
+  position: relative;
+  height: var(--pitch);
+  color: var(--rail-ink);
+  text-decoration: none;
+  outline: none;
+  touch-action: none;
+  cursor: pointer;
+}
+#section-rail a:not(:last-of-type)::before {
+  content: "";
+  position: absolute;
+  width: 1px;
+  top: 50%;
+  bottom: -50%;
+  background: var(--rail-line);
+  opacity: .76;
+  z-index: -1;
+}
+#section-rail a::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--rail-line);
+  box-shadow: 0 0 0 2px var(--paper);
+  transition: transform .16s, background .16s;
+}
+#section-rail a[aria-current] { cursor: grab; }
+#section-rail a:is([aria-current], :hover, :focus-visible) { color: var(--rail-accent); }
+#section-rail a:is(:hover, :focus-visible)::after {
+  transform: scale(1.32);
+  background: currentColor;
+}
+#section-rail a:focus-visible span { text-decoration: underline; text-underline-offset: 4px; }
+#section-rail a span {
+  position: absolute;
+  right: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  white-space: nowrap;
+  height: 100%;
+  min-width: 142px;
+  padding-right: var(--arm);
+  font: 500 12px/1.25 var(--font-sans);
+  transition: opacity .16s, transform .2s;
+}
+#section-rail a[aria-current] span { font-weight: 700; }
+#section-rail .sun {
+  position: absolute;
+  top: 5%;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  background: var(--sun);
+  border-radius: 50%;
+  box-shadow: 0 0 0 10px var(--paper);
+  pointer-events: none;
+  transition: top .28s cubic-bezier(.2,.72,.26,1), box-shadow .2s;
+}
+#section-rail .sun::after {
+  content: "";
+  position: absolute;
+  inset: -16px;
+  background: center / contain no-repeat url("assets/koi-orbit.svg");
+  scale: .87;
+  /* The second rotation pauses in place to keep the orbit continuous on release. */
+  animation: koi-swim 32s linear infinite, koi-dart 3s linear infinite paused;
+  transition: opacity .22s, scale .28s cubic-bezier(.2,.7,.22,1);
+}
+#section-rail .sun.night::after { filter: brightness(1.55) saturate(.86); }
+#section-rail.dragging, #section-rail.dragging a { cursor: grabbing; }
+#section-rail.dragging .sun { transition: none; }
+#section-rail:is(.dragging, .settling) .sun {
+  box-shadow: 0 0 0 13px var(--paper);
+}
+#section-rail:is(.dragging, .settling) .sun::after { scale: 1; }
+#section-rail.dragging .sun::after { animation-play-state: running, running; }
+@keyframes koi-swim { to { rotate: 1turn; } }
+@keyframes koi-dart { to { transform: rotate(1turn); } }
+
+/* Reserve a column for the index only where the full gallery still fits. */
+@media screen and (min-width: 1280px) and (min-height: 350px) {
+  body:has(> #section-rail) :is(.container, .nav-inner) {
+    --rail-margin: 156px;
+    width: clamp(100% - 2 * var(--rail-margin), 1120px, 100% - var(--rail-margin));
+    margin-inline-end: max(var(--rail-margin), (100% - var(--container-max)) / 2);
+  }
+  body:has(> #section-rail) .hero-inner {
+    width: calc(100% - 2 * var(--rail-margin));
+    margin-inline: auto;
+  }
+  #section-rail { right: clamp(14px, (100vw - 1512px) * .16, 44px); }
+  #section-rail a span { min-width: 0; }
+
+  /* Keep the original homepage's results legible beside the index. */
+  .table-panel > .bench-table :is(td, th) { padding-inline: clamp(.625rem, 2.5vw - 25px, .9rem); }
+  .table-panel > .bench-table :is(th, td:first-child) {
+    white-space: normal;
+    text-wrap: balance;
+  }
+}
+@media (width < 1280px) {
+  #section-rail:not(.expanded, .dragging, :has(:focus-visible)) a span {
+    opacity: 0;
+    transform: translateX(5px);
+    pointer-events: none;
+  }
+  #section-rail:not(.expanded, .dragging, .settling, :has(:focus-visible)) .sun {
+    box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px #ff8b503d;
+  }
+  #section-rail:not(.expanded, .dragging, .settling, :has(:focus-visible)) .sun::after {
+    opacity: 0;
+    scale: .54;
+    animation-play-state: paused, paused;
+  }
+  #section-rail:is(.expanded, .dragging, :has(:focus-visible))::before {
+    content: "";
+    position: absolute;
+    inset: -30px -48px -30px -182px;
+    background: linear-gradient(to left, var(--paper) 69%, transparent);
+    mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent);
+    z-index: -2;
+    pointer-events: none;
+  }
+  #section-rail:is(.expanded, .dragging, :has(:focus-visible)) .night {
+    --rail-ink: inherit;
+    --rail-line: inherit;
+    --rail-accent: inherit;
+    --paper: inherit;
+  }
+}
+@media (max-width: 760px) {
+  #section-rail {
+    right: 0;
+    width: 16px;
+    --pitch: clamp(24px, 4.2svh, 37px);
+  }
+  #section-rail a::after { width: 4px; height: 4px; }
+  #section-rail:not(.expanded, .settling, .dragging, :has(:focus-visible)) .sun {
+    scale: .78;
+  }
+  #section-rail:is(.expanded, .settling, .dragging, :has(:focus-visible)) {
+    width: 46px;
+  }
+  #section-rail a span { font-size: 13px; transition: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #section-rail .sun, #section-rail .sun::after,
+  #section-rail a::after, #section-rail a span { transition: none; }
+  #section-rail .sun::after { animation: none; }
+}
+@media print, (max-height: 349px) { #section-rail { display: none; } }
