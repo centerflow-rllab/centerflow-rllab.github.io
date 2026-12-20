@@ -38,11 +38,14 @@ input[type=range]{accent-color:var(--accent-cobalt)}
 #menu{display:none;background:none;border:none;font:600 14px var(--font-sans);gap:10px}
 .hero{background:white;padding-bottom:52px}
 .hero-inner{text-align:center}
+.hero-logo{margin:0;padding-top:clamp(16px,2.4vh,26px)}
+.hero-logo figcaption{font:italic 400 clamp(16px,1.4vw,20px)/1.35 var(--font-serif);color:var(--ink-muted);text-wrap:balance;margin-bottom:4px}
+.hero-logo figcaption span{color:var(--accent-cobalt)}
 .hero-logo-stage{width:min(530px,82%);margin:0 auto;position:relative}
 .hero-logo-video{width:100%;height:auto;aspect-ratio:960/294}
 .logo-toggle{position:absolute;right:-19px;bottom:22%;background:transparent;display:grid;place-items:center;border:0;border-radius:50%;width:30px;height:30px;opacity:.28;color:#395982;transition:opacity .2s}
 .hero-logo-stage:hover .logo-toggle,.logo-toggle:focus-visible{opacity:1;background:#f1f5fa}
-.paper-title{font:500 clamp(32px,3.65vw,53px)/1.065 var(--font-serif);color:var(--ink-primary);margin:-3px auto 0;letter-spacing:-.035em;text-wrap:balance}
+.paper-title{font:500 clamp(32px,3.65vw,53px)/1.065 var(--font-serif);color:var(--ink-primary);margin:9px auto 0;letter-spacing:-.035em;text-wrap:balance}
 .modality-gallery{max-width:850px;margin:15px auto 31px}
 .modality-across-row{display:flex;align-items:center;justify-content:center;gap:15px}
 .modality-across-rule{width:72px;height:1px;background:linear-gradient(to right,transparent,#aabbce)}
@@ -680,7 +683,7 @@ body:has(#guide[open]),body:has(#lightbox.open){overflow:hidden}
 @media(max-width:640px){
   .nav-inner{min-height:50px}
   .nav-brand .koi-wordmark{width:146px}
-  .hero-logo-stage{width:min(91%,370px);margin-block:4px 9px}
+  .hero-logo-stage{width:min(91%,370px)}
   .paper-title{font-size:clamp(26px,6.9vw,35px);line-height:1.11}
   .wide-break{display:none}
   .modality-gallery{margin-block:12px 23px}

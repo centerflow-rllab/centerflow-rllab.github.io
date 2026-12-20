@@ -17,7 +17,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 
   <link rel="icon" type="image/png" sizes="128x128" href="assets/centerflow-koi.png">
-  <link rel="stylesheet" href="v10/paper.css?v=koi2">
+  <link rel="stylesheet" href="v10/paper.css?v=logo-caption">
   <link rel="stylesheet" href="section-rail.css?v=koi2">
   <script defer src="section-rail.js?v=koi2"></script>
 </head>
@@ -46,15 +46,18 @@
 
   <header class="hero" id="top">
     <div class="hero-inner container">
-      <div class="hero-logo-stage">
-        <video class="hero-logo-video" loop muted playsinline preload="none"
-          poster="assets/centerflow_logo_hero_poster.png" width="960" height="294" aria-hidden="true">
-          <source src="assets/posters/logo_hero_web.mp4" type="video/mp4">
-        </video>
-        <button class="logo-toggle" aria-label="Pause logo animation" title="Pause logo animation">
-          <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 4h3v12H5zm7 0h3v12h-3z"/></svg>
-        </button>
-      </div>
+      <figure class="hero-logo">
+        <figcaption><span>CenterFlow</span> learns to draw its own name.</figcaption>
+        <div class="hero-logo-stage">
+          <video class="hero-logo-video" loop muted playsinline preload="none"
+            poster="assets/centerflow_logo_hero_poster.png" width="960" height="294" aria-hidden="true">
+            <source src="assets/posters/logo_hero_web.mp4" type="video/mp4">
+          </video>
+          <button class="logo-toggle" aria-label="Pause logo animation" title="Pause logo animation">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 4h3v12H5zm7 0h3v12h-3z"/></svg>
+          </button>
+        </div>
+      </figure>
       <h1 class="paper-title"><span class="sr-only">CenterFlow: </span>Conditional Centering for Elucidating<br class="wide-break"> and Scaling Flow Alignment<span class="sr-only"> Across Images, Videos, and Robotics</span></h1>
 
       <div class="modality-gallery" aria-label="Across Images, Videos, and Robotics">
