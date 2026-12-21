@@ -131,7 +131,7 @@
         <a class="metric-item" href="#robotics" data-jump-robot="robomimic"><span class="metric-label">Transport · pure ODE</span><strong>99.5% <small>success</small></strong><span class="metric-sub">0.5% for RoboFFT-F</span></a>
       </div>
       <div class="hero-teaser-frame">
-        <img loading="lazy" width="1824" height="589" src="v10/teaser.webp" data-full="assets/figures/teaser_centerflow.png?v=20261220" alt="CenterFlow results on images, 33B audio-video and robotics">
+        <img loading="lazy" width="1824" height="589" src="v10/teaser.webp?v=20261221" data-full="assets/figures/teaser_centerflow.png?v=20261221" alt="CenterFlow results on images, 33B audio-video and robotics">
         <div class="hero-teaser-caption"><strong>One alignment method across three modalities.</strong> A separate predictor estimates the forward velocity from fresh rollouts. The generator remains the anchor for the policy update.</div>
       </div>
     </div>
@@ -1126,26 +1126,30 @@
               <tbody>
                 <tr>
                   <th scope="row">SD3.5-Medium Base</th>
-                  <td>40 (3.5)</td><td>80</td><td>0.630</td><td>0.590</td><td>21.72</td><td>0.279</td><td>—</td>
+                  <td>40 (4.5)</td><td>80</td><td>0.531</td><td>0.559</td><td>21.71</td><td>0.295</td><td>28.83</td>
                 </tr>
               </tbody>
               <tbody>
                 <tr class="row-group"><th colspan="8" scope="rowgroup"><span>Single-task specialists · one checkpoint per reward</span></th></tr>
                 <tr>
                   <th scope="row">Flow-GRPO (with KL)</th>
-                  <td>40 (4.5)</td><td>80</td><td>0.904</td><td>0.919</td><td>23.29</td><td>—</td><td>—</td>
+                  <td>40 (4.5)</td><td>80</td><td>0.903</td><td>0.915</td><td>23.29</td><td>—</td><td>—</td>
                 </tr>
                 <tr>
                   <th scope="row">Flow-GRPO (w/o KL)</th>
                   <td>40 (4.5)</td><td>80</td><td>0.917</td><td>0.937</td><td>23.42</td><td>—</td><td>—</td>
                 </tr>
+                <tr>
+                  <th scope="row">GuidanceNFT</th>
+                  <td>40 (4.0)</td><td>80</td><td>0.852</td><td>0.975</td><td>23.11</td><td>—</td><td>—</td>
+                </tr>
                 <tr class="row-ours">
                   <th scope="row">CenterFlow-Specialist<small class="run-note" aria-hidden="true">CFG 4.5</small></th>
-                  <td>40 (4.5)</td><td>80</td><td><strong>0.934</strong></td><td>0.958</td><td><strong>23.45</strong></td><td>—</td><td>—</td>
+                  <td>40 (4.5)</td><td>80</td><td><strong>0.934</strong></td><td>0.963</td><td><strong>23.48</strong></td><td>—</td><td>—</td>
                 </tr>
                 <tr class="row-ours">
                   <th scope="row">CenterFlow-Specialist<small class="run-note" aria-hidden="true">CFG 1.0</small></th>
-                  <td>40 (1.0)</td><td>40</td><td>0.916</td><td><strong>0.976</strong></td><td>23.39</td><td>—</td><td>—</td>
+                  <td>40 (1.0)</td><td>40</td><td>0.918</td><td><strong>0.976</strong></td><td>23.39</td><td>—</td><td>—</td>
                 </tr>
               </tbody>
               <tbody>
@@ -1171,7 +1175,7 @@
                 </tr>
                 <tr>
                   <th scope="row">Base DMD2<small class="run-note" aria-hidden="true">2 steps</small></th>
-                  <td>2 (1.0)</td><td>2</td><td>0.520</td><td>0.433</td><td>21.46</td><td>0.291</td><td>—</td>
+                  <td>2 (1.0)</td><td>2</td><td>0.520</td><td>0.433</td><td>21.46</td><td>0.291</td><td><strong>28.93</strong></td>
                 </tr>
                 <tr>
                   <th scope="row">CenterFlow DMD2<small>unmerged</small><small class="run-note" aria-hidden="true">4 steps</small></th>
@@ -1195,7 +1199,7 @@
       <div class="table-panel" id="tab-eluc" role="region" aria-labelledby="show-eluc">
         <div class="bench-set">
           <h3 id="bench-2">CFG-free SD3.5-Medium and 33B MiniMax-H3 <span>Table 2</span></h3>
-          <p class="bench-intro">The ablations use the same anchored loss and matched rollout budgets within each benchmark. SD3.5-Medium uses CFG 1.0 on 128 held-out prompts. Gains are absolute changes from the base policy.</p>
+          <p class="bench-intro">The ablations use the same anchored loss and matched rollout budgets within each benchmark. SD3.5-Medium uses CFG 1.0 on 128 held-out prompts (dense GenEval RL reward). Gains are absolute changes from the base policy.</p>
           <div class="bench-scroll" role="region" aria-labelledby="bench-2" tabindex="0">
             <table class="bench-table" aria-labelledby="bench-2">
               <thead>
@@ -1242,7 +1246,7 @@
 
         <div class="bench-set">
           <h3 id="bench-3">Guided SD3.5-Medium · CFG 4.5 <span>Table 3</span></h3>
-          <p class="bench-intro">All methods use the same set of 128 held-out prompts. Ref. CFG controls the guidance used to estimate the velocity center.</p>
+          <p class="bench-intro">All methods use the same set of 128 held-out prompts (dense GenEval RL reward). Ref. CFG controls the guidance used to estimate the velocity center.</p>
           <div class="bench-scroll" role="region" aria-labelledby="bench-3" tabindex="0">
             <table class="bench-table" aria-labelledby="bench-3">
               <thead>
