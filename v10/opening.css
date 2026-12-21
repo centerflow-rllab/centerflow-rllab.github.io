@@ -1,0 +1,24 @@
+/* Keep the motion in the outer margins and in the audio–video section header. */
+.hero,.cinema-section{position:relative;isolation:isolate}
+#tides{position:absolute;inset:0 0 auto;width:100%;height:100%;z-index:-1;pointer-events:none}
+#landing{position:absolute;inset:0 0 auto auto;z-index:-1;pointer-events:none;width:100%;height:clamp(340px,31vw,465px);overflow:hidden}
+#landing video{position:absolute;right:0;top:0;height:100%;width:min(60%,910px);object-fit:cover;object-position:50% 48%;opacity:var(--reveal,0);mask-image:linear-gradient(90deg,transparent,#000 25%,#000 94%,#000a);-webkit-mask-image:linear-gradient(90deg,transparent,#000 25%,#000 94%,#000a)}
+#landing:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg-cinema),transparent 37%),linear-gradient(90deg,var(--bg-cinema) 34%,transparent 61%,transparent 83%,#101b2cc7 100%)}
+.cinema-top{min-height:clamp(215px,18vw,286px);display:flex;align-items:center}
+.cinema-top>div{max-width:min(47%,615px)}
+.cinema-top .section-lead{font-size:clamp(15px,1.25vw,18px)}
+.cinema-top .section-title{hyphens:none}
+.cinema-filter-bar{position:relative;z-index:1}
+.cinema-filter-bar button{text-shadow:0 1px 4px #101b2c}
+.static-opening .cinema-top{min-height:0}.static-opening .cinema-top>div{max-width:100%}
+.static-opening .cinema-section{padding-top:54px}
+@media(min-width:1650px){#landing{right:calc((100% - 1620px) / 2);width:1620px;mask-image:linear-gradient(90deg,#000 86%,transparent)}}
+@media(max-width:940px){.cinema-top>div{max-width:55%}#landing video{width:51%;mask-image:linear-gradient(90deg,transparent,#000 28%)}.cinema-top .section-lead{font-size:14px}}
+@media(max-width:670px){
+ #tides{display:none} #landing{height:clamp(180px,54vw,300px)}
+ #landing video{width:100%;mask:none;object-position:center 57%}#landing:after{background:linear-gradient(0deg,var(--bg-cinema),transparent 32%)}
+ .cinema-section{padding-top:clamp(172px,50vw,280px)}.cinema-top{min-height:0}.cinema-top>div{max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ #tides,#landing{display:none}.cinema-top{min-height:0}.cinema-top>div{max-width:100%}.cinema-section{padding-top:54px}
+}

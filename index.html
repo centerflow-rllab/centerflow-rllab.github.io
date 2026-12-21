@@ -19,6 +19,7 @@
   <link rel="icon" type="image/png" sizes="128x128" href="assets/centerflow-koi.png">
   <link rel="stylesheet" href="v10/paper.css?v=logo-caption">
   <link rel="stylesheet" href="section-rail.css?v=koi2">
+  <link rel="stylesheet" href="v10/opening.css">
   <script defer src="section-rail.js?v=koi2"></script>
 </head>
 <body>
@@ -50,9 +51,14 @@
         <figcaption><span>CenterFlow</span> learns to draw its own name.</figcaption>
         <div class="hero-logo-stage">
           <video class="hero-logo-video" loop muted playsinline preload="none"
-            poster="assets/centerflow_logo_hero_poster.png" width="960" height="294" aria-hidden="true">
-            <source src="assets/posters/logo_hero_web.mp4" type="video/mp4">
+            poster="assets/opening/relief.png" width="960" height="294" aria-hidden="true">
+            <source src="assets/opening/relief.mp4" type="video/mp4">
           </video>
+          <script>
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+              document.querySelector('.hero-logo-video').poster = 'assets/centerflow_logo_hero_poster.png';
+            }
+          </script>
           <button class="logo-toggle" aria-label="Pause logo animation" title="Pause logo animation">
             <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 4h3v12H5zm7 0h3v12h-3z"/></svg>
           </button>
@@ -146,7 +152,7 @@
       <div class="cinema-top">
         <div>
           <span class="section-index">01 / MiniMax-H3 · 33B</span>
-          <h2 class="section-title">Joint audio–video generation</h2>
+          <h2 class="section-title">Joint <span style="white-space:nowrap">audio–video</span> generation</h2>
           <p class="section-lead">
             These 5- and 10-second clips pair motion with stereo speech, music and sound effects. Select <strong>Listen</strong> to hear a clip, or <a href="#av-arena">compare four models</a> on the same prompt.
           </p>
@@ -1331,5 +1337,6 @@
   </div>
 
   <script src="v10/paper.js?v=koi1"></script>
+  <script src="v10/opening.js"></script>
 </body>
 </html>
